@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guías internas de Whop</title>
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#FAF9F7; --text:#17181C; --muted:#6B6F76; --border:#E7E4E0;
+  --accent:#FF5A36; --accent-dark:#D8431F;
+  --code-bg:#1B1D23; --code-text:#E6E4E0; --code-head:#111318; --code-border:#2B2D34;
+  --info-bg:#EEF5FF; --info-border:#3B82F6; --info-text:#1E3A5F;
+  --warn-bg:#FFF2EE; --warn-border:#FF5A36; --warn-text:#8A2A12;
+  --success-bg:#EFFBF2; --success-border:#22A35A; --success-text:#0F5132;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+main{max-width:740px; margin:0 auto; padding:0 24px 80px;}
+a{color:var(--accent-dark); text-decoration:none;}
+a:hover{text-decoration:underline;}
+code{font-family:"SF Mono",Consolas,Menlo,monospace; font-size:0.88em; background:var(--bg-soft);
+  padding:2px 6px; border-radius:5px; color:#B8461F;}
+
+header{border-bottom:1px solid var(--border); margin-bottom:8px;}
+.header-inner{max-width:740px; margin:0 auto; padding:22px 24px; display:flex;
+  justify-content:space-between; align-items:center;}
+.wordmark{font-weight:800; font-size:20px; letter-spacing:-0.02em; display:flex; align-items:center; gap:8px;}
+.wordmark .dot{width:9px; height:9px; border-radius:3px; background:var(--accent); display:inline-block;}
+.header-nav{display:flex; gap:22px; font-size:14px; color:var(--muted); font-weight:600;}
+
+.badge-pill{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.03em;
+  color:var(--muted); border:1px solid var(--border); padding:3px 10px; border-radius:999px; margin-top:28px;}
+
+.eyebrow{font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--accent); margin:0 0 8px;}
+
+h1{font-size:clamp(30px,5vw,44px); font-weight:800; line-height:1.08; letter-spacing:-0.015em;
+  margin:14px 0 16px;}
+h1 .accent{color:var(--accent);}
+h2{font-size:24px; font-weight:800; letter-spacing:-0.01em; margin:0 0 10px;}
+h3{font-size:16px; font-weight:800; margin:26px 0 10px;}
+h4{font-size:12.5px; font-weight:800; text-transform:uppercase; letter-spacing:.04em;
+  color:var(--muted); margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid var(--border);}
+
+.subtitle{font-size:17.5px; color:var(--muted); max-width:600px; margin:0;}
+
+.time-pill{display:inline-flex; align-items:center; gap:7px; border:1px solid var(--border);
+  border-radius:999px; padding:7px 16px; font-size:13.5px; font-weight:700; margin-top:22px;}
+
+.ai-box{border:1px solid var(--border); border-radius:14px; padding:20px 22px; background:var(--bg-soft); margin:34px 0;}
+.ai-box-top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;}
+.ai-box-top h4{border:none; padding:0; margin:0 0 2px; color:var(--text); font-size:14px; text-transform:none; letter-spacing:0;}
+.ai-box-sub{font-size:13px; color:var(--muted); margin:0;}
+.ai-tools{display:flex; gap:8px; align-items:center;}
+.tool-pill{font-size:12.5px; border:1px solid var(--border); border-radius:999px; padding:5px 12px; color:var(--muted); font-weight:600;}
+.copy-btn-dark{background:#17181C; color:#fff; border:none; border-radius:8px; padding:8px 14px;
+  font-size:12.5px; font-weight:700; cursor:pointer;}
+.copy-btn-dark:hover{background:#2A2C33;}
+.ai-box pre{margin:16px 0 0; background:transparent; padding:0; font-size:13px; color:var(--muted);
+  white-space:pre-wrap; font-family:"SF Mono",Consolas,Menlo,monospace; line-height:1.6;}
+
+.callout{border-left:4px solid; border-radius:9px; padding:14px 18px; margin:22px 0; font-size:14.5px; line-height:1.6;}
+.callout strong{display:block; margin-bottom:3px;}
+.callout-info{background:var(--info-bg); border-color:var(--info-border); color:var(--info-text);}
+.callout-warn{background:var(--warn-bg); border-color:var(--warn-border); color:var(--warn-text);}
+.callout-success{background:var(--success-bg); border-color:var(--success-border); color:var(--success-text);}
+.callout code{background:rgba(0,0,0,0.06); color:inherit;}
+
+table{width:100%; border-collapse:collapse; margin:22px 0; font-size:14px;}
+th{text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted);
+  border-bottom:1px solid var(--border); padding:8px 10px 8px 0;}
+td{padding:11px 10px 11px 0; border-bottom:1px solid var(--border); vertical-align:top;}
+
+.what-you-need{font-size:14.5px; background:var(--info-bg); border-left:4px solid var(--info-border);
+  color:var(--info-text); border-radius:9px; padding:14px 18px; margin:22px 0;}
+
+section.step{margin-top:60px; padding-top:44px; border-top:1px solid var(--border);}
+.step-header{display:flex; gap:16px; align-items:flex-start; margin-bottom:6px;}
+.step-badge{width:34px; height:34px; min-width:34px; border-radius:50%; background:#17181C; color:#fff;
+  display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px;}
+.step-header .eyebrow{margin-bottom:4px;}
+
+.option-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0;}
+.option-card{border:1px solid var(--border); border-radius:12px; padding:16px 18px; background:var(--bg-soft); font-size:14px;}
+.option-label{display:block; font-size:11px; font-weight:800; letter-spacing:.05em; color:var(--accent-dark); margin-bottom:6px;}
+
+.steps-list{list-style:none; padding:0; margin:16px 0 26px; counter-reset:step;}
+.steps-list li{position:relative; padding-left:38px; margin-bottom:12px; font-size:14.5px; counter-increment:step;}
+.steps-list li::before{content:counter(step); position:absolute; left:0; top:-2px; width:23px; height:23px;
+  border-radius:50%; background:var(--bg-soft); border:1px solid var(--border); color:var(--muted);
+  font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center;}
+
+.code-block{margin:20px 0 26px; border-radius:11px; overflow:hidden; border:1px solid var(--code-border);}
+.code-head{background:var(--code-head); color:#9BA0AA; font-size:11.5px; padding:9px 16px; display:flex;
+  justify-content:space-between; align-items:center; font-family:"SF Mono",Consolas,Menlo,monospace;
+  letter-spacing:.04em; text-transform:uppercase;}
+.copy-btn{background:#2A2C33; color:#E7E5E1; border:none; border-radius:6px; padding:4px 11px;
+  font-size:11.5px; font-weight:700; cursor:pointer; text-transform:none; letter-spacing:0;}
+.copy-btn:hover{background:#3A3C44;}
+.code-block pre{margin:0; padding:18px 20px; background:var(--code-bg); color:var(--code-text);
+  overflow-x:auto; font-family:"SF Mono",Consolas,Menlo,monospace; font-size:12.8px; line-height:1.6;}
+.code-block pre code{background:none; padding:0; border-radius:0; color:inherit; font-size:inherit;}
+
+.checklist-section{margin-top:60px; padding-top:44px; border-top:1px solid var(--border);}
+.checklist-grid{display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:22px;}
+.checklist-group label{display:flex; gap:10px; align-items:flex-start; font-size:14px; margin-bottom:11px; cursor:pointer;}
+.checklist-group input[type=checkbox]{margin-top:2px; width:16px; height:16px; accent-color:var(--accent); flex-shrink:0;}
+
+footer{border-top:1px solid var(--border); margin-top:70px;}
+.footer-inner{max-width:740px; margin:0 auto; padding:26px 24px; display:flex; justify-content:space-between;
+  color:var(--muted); font-size:13px; flex-wrap:wrap; gap:10px;}
+
+button:focus-visible, input:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+
+@media (max-width:640px){
+  main{padding:0 18px 60px;}
+  .option-grid, .checklist-grid{grid-template-columns:1fr;}
+  h1{font-size:30px;}
+  .header-nav{display:none;}
+}
+
+.hub-grid{display:grid; grid-template-columns:1fr; gap:16px; margin:36px 0;}
+.hub-card{display:block; border:1px solid var(--border); border-radius:14px; padding:24px 26px;
+  background:var(--bg); text-decoration:none; color:inherit; transition:border-color .15s ease, transform .15s ease;}
+.hub-card:hover{border-color:var(--accent); transform:translateY(-2px); text-decoration:none;}
+.hub-card .hub-tag{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--accent-dark); background:var(--warn-bg); padding:3px 10px; border-radius:999px; margin-bottom:12px;}
+.hub-card h3{margin:0 0 8px; font-size:19px; font-weight:800; letter-spacing:-0.01em;}
+.hub-card p{margin:0 0 14px; font-size:14.5px; color:var(--muted); line-height:1.55;}
+.hub-card .hub-cta{font-size:13.5px; font-weight:700; color:var(--accent-dark);}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+  <div class="wordmark"><span class="dot"></span>Whop</div>
+  <div class="header-nav"><span>Docs · Más guías</span></div>
+</div></header>
+<main>
+<div class="badge-pill">CENTRO DE GUÍAS INTERNAS</div>
+<div class="eyebrow" style="margin-top:22px;">WHOP · EQUIPO DE VENTAS Y SOPORTE</div>
+<h1>Guías internas <span class="accent">en español</span></h1>
+<p class="subtitle">Selecciona una guía para verla. Todas están traducidas y listas para compartir con el equipo.</p>
+
+<div class="hub-grid">
+
+  <a class="hub-card" href="onboarding.html" style="border-color:var(--accent);">
+    <span class="hub-tag">EMPIEZA AQUÍ · ONBOARDING</span>
+    <h3>Onboarding: elige tu situación</h3>
+    <p>Guía paso a paso pensada para migrar tu negocio a Whop — pagos, checkout, upsells, GoHighLevel, área de miembros y API, según dónde estés.</p>
+    <span class="hub-cta">Ver guía →</span>
+  </a>
+
+  <a class="hub-card" href="upsell.html">
+    <span class="hub-tag">DESARROLLO · CLOUDFLARE</span>
+    <h3>Upsell de un clic para cualquier sitio web</h3>
+    <p>Cómo configurar el cobro automático de la tarjeta guardada de un cliente al llegar a la página de upsell, usando Whop + Cloudflare Workers.</p>
+    <span class="hub-cta">Ver guía →</span>
+  </a>
+
+  <a class="hub-card" href="sop-whop-ghl.html">
+    <span class="hub-tag">SOP · INTEGRACIÓN GHL</span>
+    <h3>Integración WHOP × GHL: resumen de la app y configuración</h3>
+    <p>Dónde encontrar la configuración del conector, cómo revisar la cuenta conectada, actualizar métodos de pago, reconectar y añadir cuentas de GHL.</p>
+    <span class="hub-cta">Ver guía →</span>
+  </a>
+
+  <a class="hub-card" href="financiamiento.html">
+    <span class="hub-tag">VENTAS · FINANCIAMIENTO</span>
+    <h3>Financiamiento en Whop</h3>
+    <p>Comparativa de todos los proveedores BNPL disponibles: Splitit, ClarityPay, Sezzle, Klarna, Afterpay, Zip Pay, ScalaPay, Tamara, SeQura y Climb.</p>
+    <span class="hub-cta">Ver guía →</span>
+  </a>
+
+</div>
+</main>
+<footer><div class="footer-inner">
+  <span>Whop Developer Guides</span>
+  <span>Docs · Referencia de API · Más guías</span>
+</div></footer>
+</body>
+</html>

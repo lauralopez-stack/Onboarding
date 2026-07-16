@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding · Whop</title>
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#FAF9F7; --text:#17181C; --muted:#6B6F76; --border:#E7E4E0;
+  --accent:#FF5A36; --accent-dark:#D8431F;
+  --code-bg:#1B1D23; --code-text:#E6E4E0; --code-head:#111318; --code-border:#2B2D34;
+  --info-bg:#EEF5FF; --info-border:#3B82F6; --info-text:#1E3A5F;
+  --warn-bg:#FFF2EE; --warn-border:#FF5A36; --warn-text:#8A2A12;
+  --success-bg:#EFFBF2; --success-border:#22A35A; --success-text:#0F5132;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+main{max-width:740px; margin:0 auto; padding:0 24px 80px;}
+a{color:var(--accent-dark); text-decoration:none;}
+a:hover{text-decoration:underline;}
+code{font-family:"SF Mono",Consolas,Menlo,monospace; font-size:0.88em; background:var(--bg-soft);
+  padding:2px 6px; border-radius:5px; color:#B8461F;}
+
+header{border-bottom:1px solid var(--border); margin-bottom:8px;}
+.header-inner{max-width:740px; margin:0 auto; padding:22px 24px; display:flex;
+  justify-content:space-between; align-items:center;}
+.wordmark{font-weight:800; font-size:20px; letter-spacing:-0.02em; display:flex; align-items:center; gap:8px;}
+.wordmark .dot{width:9px; height:9px; border-radius:3px; background:var(--accent); display:inline-block;}
+.header-nav{display:flex; gap:22px; font-size:14px; color:var(--muted); font-weight:600;}
+.header-nav a{color:var(--muted);}
+.header-nav a:hover{color:var(--accent-dark);}
+
+.subnav{position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--border);}
+.subnav-inner{max-width:740px; margin:0 auto; padding:10px 24px; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none;}
+.subnav-inner::-webkit-scrollbar{display:none;}
+.subnav a{flex-shrink:0; font-size:13px; font-weight:700; color:var(--muted); padding:7px 14px; border-radius:999px;
+  border:1px solid var(--border); white-space:nowrap; transition:all .15s ease;}
+.subnav a:hover{color:var(--accent-dark); border-color:var(--accent); text-decoration:none;}
+.subnav a.active{background:#17181C; color:#fff; border-color:#17181C;}
+
+.back-to-top{position:fixed; right:20px; bottom:20px; width:44px; height:44px; border-radius:50%;
+  background:#17181C; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px;
+  text-decoration:none; opacity:0; pointer-events:none; transition:opacity .2s ease;
+  box-shadow:0 4px 14px rgba(0,0,0,0.18); z-index:60;}
+.back-to-top.show{opacity:1; pointer-events:auto;}
+.back-to-top:hover{background:#2A2C33; text-decoration:none;}
+
+.badge-pill{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.03em;
+  color:var(--muted); border:1px solid var(--border); padding:3px 10px; border-radius:999px; margin-top:28px;}
+
+.eyebrow{font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--accent); margin:0 0 8px;}
+
+h1{font-size:clamp(30px,5vw,44px); font-weight:800; line-height:1.08; letter-spacing:-0.015em;
+  margin:14px 0 16px;}
+h1 .accent{color:var(--accent);}
+h2{font-size:24px; font-weight:800; letter-spacing:-0.01em; margin:0 0 10px;}
+h3{font-size:16px; font-weight:800; margin:26px 0 10px;}
+h4{font-size:12.5px; font-weight:800; text-transform:uppercase; letter-spacing:.04em;
+  color:var(--muted); margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid var(--border);}
+
+.subtitle{font-size:17.5px; color:var(--muted); max-width:600px; margin:0;}
+
+.time-pill{display:inline-flex; align-items:center; gap:7px; border:1px solid var(--border);
+  border-radius:999px; padding:7px 16px; font-size:13.5px; font-weight:700; margin-top:22px;}
+
+.callout{border-left:4px solid; border-radius:9px; padding:14px 18px; margin:22px 0; font-size:14.5px; line-height:1.6;}
+.callout strong{display:block; margin-bottom:3px;}
+.callout-info{background:var(--info-bg); border-color:var(--info-border); color:var(--info-text);}
+.callout-warn{background:var(--warn-bg); border-color:var(--warn-border); color:var(--warn-text);}
+.callout-success{background:var(--success-bg); border-color:var(--success-border); color:var(--success-text);}
+.callout code{background:rgba(0,0,0,0.06); color:inherit;}
+
+table{width:100%; border-collapse:collapse; margin:22px 0; font-size:14px;}
+th{text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted);
+  border-bottom:1px solid var(--border); padding:8px 10px 8px 0;}
+td{padding:11px 10px 11px 0; border-bottom:1px solid var(--border); vertical-align:top;}
+
+.what-you-need{font-size:14.5px; background:var(--info-bg); border-left:4px solid var(--info-border);
+  color:var(--info-text); border-radius:9px; padding:14px 18px; margin:22px 0;}
+
+section.step{margin-top:60px; padding-top:44px; border-top:1px solid var(--border);}
+.step-header{display:flex; gap:16px; align-items:flex-start; margin-bottom:6px;}
+.step-badge{width:34px; height:34px; min-width:34px; border-radius:50%; background:#17181C; color:#fff;
+  display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px;}
+.step-header .eyebrow{margin-bottom:4px;}
+
+.option-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0;}
+.option-card{border:1px solid var(--border); border-radius:12px; padding:16px 18px; background:var(--bg-soft); font-size:14px;}
+.option-label{display:block; font-size:11px; font-weight:800; letter-spacing:.05em; color:var(--accent-dark); margin-bottom:6px;}
+
+.steps-list{list-style:none; padding:0; margin:16px 0 26px; counter-reset:step;}
+.steps-list li{position:relative; padding-left:38px; margin-bottom:12px; font-size:14.5px; counter-increment:step;}
+.steps-list li::before{content:counter(step); position:absolute; left:0; top:-2px; width:23px; height:23px;
+  border-radius:50%; background:var(--bg-soft); border:1px solid var(--border); color:var(--muted);
+  font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center;}
+
+.link-list{list-style:none; padding:0; margin:14px 0 26px;}
+.link-list li{display:flex; gap:10px; align-items:baseline; font-size:14.5px; margin-bottom:10px;}
+.link-list .li-icon{flex-shrink:0;}
+
+.checklist-section{margin-top:60px; padding-top:44px; border-top:1px solid var(--border);}
+.checklist-grid{display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:22px;}
+.checklist-group label{display:flex; gap:10px; align-items:flex-start; font-size:14px; margin-bottom:11px; cursor:pointer;}
+.checklist-group input[type=checkbox]{margin-top:2px; width:16px; height:16px; accent-color:var(--accent); flex-shrink:0;}
+
+footer{border-top:1px solid var(--border); margin-top:70px;}
+.footer-inner{max-width:740px; margin:0 auto; padding:26px 24px; display:flex; justify-content:space-between;
+  color:var(--muted); font-size:13px; flex-wrap:wrap; gap:10px;}
+
+button:focus-visible, input:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+
+.situation-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:30px 0 10px;}
+.situation-card{display:block; border:1px solid var(--border); border-radius:12px; padding:18px 20px;
+  background:var(--bg); text-decoration:none; color:inherit; transition:border-color .15s ease, transform .15s ease;}
+.situation-card:hover{border-color:var(--accent); transform:translateY(-2px); text-decoration:none;}
+.situation-num{display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px;
+  border-radius:50%; background:var(--bg-soft); border:1px solid var(--border); font-size:12px; font-weight:800;
+  color:var(--muted); margin-bottom:10px;}
+.situation-card h3{margin:0 0 6px; font-size:15.5px; font-weight:800; letter-spacing:-0.005em;}
+.situation-card p{margin:0; font-size:13px; color:var(--muted); line-height:1.5;}
+
+.ai-search{margin:30px 0 6px;}
+.ai-search-box{display:flex; align-items:center; gap:10px; border:1.5px solid var(--border); border-radius:12px;
+  padding:13px 16px; background:var(--bg-soft); transition:border-color .15s ease;}
+.ai-search-box:focus-within{border-color:var(--accent);}
+.ai-search-icon{font-size:16px; flex-shrink:0;}
+.ai-search-box input{border:none; background:transparent; outline:none; font-size:15px; width:100%;
+  color:var(--text); font-family:inherit;}
+.ai-search-box input::placeholder{color:var(--muted);}
+.ai-search-hint{font-size:12.5px; color:var(--muted); margin:8px 2px 0;}
+.ai-search-results{margin-top:12px; display:flex; flex-direction:column; gap:8px;}
+.ai-result{display:flex; justify-content:space-between; align-items:center; gap:12px; border:1px solid var(--border);
+  border-radius:10px; padding:12px 16px; background:var(--bg); text-decoration:none; color:inherit;}
+.ai-result:hover{border-color:var(--accent); text-decoration:none;}
+.ai-result-main{display:flex; flex-direction:column; gap:2px;}
+.ai-result-title{font-size:14.5px; font-weight:700;}
+.ai-result-sub{font-size:12.5px; color:var(--muted);}
+.ai-result-tag{flex-shrink:0; font-size:10.5px; font-weight:800; letter-spacing:.04em; text-transform:uppercase;
+  color:var(--accent-dark); background:var(--warn-bg); padding:3px 9px; border-radius:999px;}
+.ai-empty{font-size:13.5px; color:var(--muted); padding:10px 4px;}
+
+@media (max-width:640px){
+  main{padding:0 18px 60px;}
+  .option-grid, .checklist-grid, .situation-grid{grid-template-columns:1fr;}
+  h1{font-size:30px;}
+  .header-nav{display:none;}
+  .subnav-inner{padding:9px 18px;}
+  .back-to-top{right:16px; bottom:16px; width:40px; height:40px;}
+}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+  <div class="wordmark"><span class="dot"></span>Whop</div>
+  <div class="header-nav"><a href="index.html">← Centro de guías</a></div>
+</div></header>
+<nav class="subnav"><div class="subnav-inner">
+  <a href="#primeros-pasos" data-target="primeros-pasos">1. Nuevo en Whop</a>
+  <a href="#financiamiento" data-target="financiamiento">2. Financiación</a>
+  <a href="#checkout" data-target="checkout">3. Checkout</a>
+  <a href="#upsell" data-target="upsell">4. Upsell</a>
+  <a href="#ghl" data-target="ghl">5. GoHighLevel</a>
+  <a href="#miembros" data-target="miembros">6. Miembros</a>
+  <a href="#api" data-target="api">7. API</a>
+  <a href="#referencia" data-target="referencia">Referencia</a>
+</div></nav>
+<main id="top">
+<div class="badge-pill">ONBOARDING · NUEVOS USUARIOS</div>
+<div class="eyebrow" style="margin-top:22px;">WHOP · GUÍA DE INICIO</div>
+<h1>Tu ruta de <span class="accent">migración a Whop</span></h1>
+<p class="subtitle">Elige la situación en la que estás ahora mismo y seguí exactamente los pasos, videos y enlaces que necesitas — sin buscar en documentación genérica. Pensado para quienes vienen de otra plataforma de pagos, checkout o cursos.</p>
+
+<div class="ai-search">
+  <div class="ai-search-box">
+    <span class="ai-search-icon">🔎</span>
+    <input type="text" id="aiSearchInput" autocomplete="off"
+      placeholder="Escribe qué necesitas… ej: “vengo de ClickFunnels”, “mi pago dice incomplete”, “quiero subir mi curso”">
+  </div>
+  <p class="ai-search-hint">Escribe con tus propias palabras — te llevamos directo al video, enlace o sección que necesitas.</p>
+  <div id="aiSearchResults" class="ai-search-results" hidden></div>
+</div>
+
+<div class="situation-grid">
+  <a class="situation-card" href="#primeros-pasos">
+    <span class="situation-num">1</span>
+    <h3>Soy nuevo en Whop</h3>
+    <p>Crear cuenta, verificar identidad y activar pagos.</p>
+  </a>
+  <a class="situation-card" href="#financiamiento">
+    <span class="situation-num">2</span>
+    <h3>Quiero ofrecer pagos a plazos (BNPL)</h3>
+    <p>Aplicar a financiación y comparar proveedores.</p>
+  </a>
+  <a class="situation-card" href="#checkout">
+    <span class="situation-num">3</span>
+    <h3>Vengo de un checkout externo</h3>
+    <p>Migrar o integrar tu página de pago actual.</p>
+  </a>
+  <a class="situation-card" href="#upsell">
+    <span class="situation-num">4</span>
+    <h3>Quiero upsells de un clic</h3>
+    <p>Cobrar la tarjeta guardada en un paso extra.</p>
+  </a>
+  <a class="situation-card" href="#ghl">
+    <span class="situation-num">5</span>
+    <h3>Vengo de GoHighLevel</h3>
+    <p>Conectar tu cuenta de GHL con Whop.</p>
+  </a>
+  <a class="situation-card" href="#miembros">
+    <span class="situation-num">6</span>
+    <h3>Voy a migrar mi curso o comunidad</h3>
+    <p>Área de miembros, afiliados y roles del equipo.</p>
+  </a>
+  <a class="situation-card" href="#api" style="grid-column:1 / -1;">
+    <span class="situation-num">7</span>
+    <h3>Soy developer / necesito la API</h3>
+    <p>Crear tu clave API, probar el sandbox y ver webhooks.</p>
+  </a>
+</div>
+
+<section class="step" id="primeros-pasos">
+  <div class="step-header">
+    <div class="step-badge">1</div>
+    <div>
+      <div class="eyebrow">SITUACIÓN 1</div>
+      <h2>Soy nuevo en Whop</h2>
+    </div>
+  </div>
+  <p>Esto es lo primero que necesitas para tener tu cuenta lista y empezar a cobrar.</p>
+  <ol class="steps-list">
+    <li>Crea tu cuenta de Whop en <a href="https://whop.com/network/" target="_blank">whop.com/network</a></li>
+    <li>Verifica tu identidad en <strong>Balance → Retirar</strong></li>
+    <li>Activa pagos con financiación en <strong>Configuraciones → Pagos</strong></li>
+    <li>Aumenta tu límite de pagos a +$2,500 USD en <strong>Configuraciones → Pagos</strong></li>
+    <li>Ubica tu ID de cuenta (<code>biz_xxxxxx</code>) en la URL de tu negocio</li>
+  </ol>
+
+  <h3>Tutoriales para esta etapa</h3>
+  <ul class="link-list">
+    <li><span class="li-icon">🎬</span><span><strong>#1 Configuraciones Básicas</strong> — <a href="https://www.loom.com/share/80efe494df404727a6bd395543b42cbc" target="_blank">ver video</a></span></li>
+    <li><span class="li-icon">🎬</span><span><strong>#2 Menú Principal</strong> — <a href="https://www.loom.com/share/7c78e9f0ea3849ca994f97fb7725236d" target="_blank">ver video</a></span></li>
+    <li><span class="li-icon">🎬</span><span><strong>Demo de 5 minutos</strong> (resumen general de la plataforma) — <a href="https://www.loom.com/share/167b6573b56c4908b65963e70658a976" target="_blank">ver video</a></span></li>
+  </ul>
+
+  <div class="callout callout-info">
+    <strong>¿Vienes de otra plataforma?</strong>
+    Guarda tu ID de cuenta (<code>biz_xxxxxx</code>) — lo vas a necesitar para conectar integraciones como GoHighLevel o tu checkout externo.
+  </div>
+</section>
+
+<section class="step" id="financiamiento">
+  <div class="step-header">
+    <div class="step-badge">2</div>
+    <div>
+      <div class="eyebrow">SITUACIÓN 2</div>
+      <h2>Quiero ofrecer pagos a plazos (BNPL)</h2>
+    </div>
+  </div>
+
+  <div class="what-you-need"><strong>Antes de aplicar:</strong> necesitas pagos activados (Situación 1).</div>
+
+  <h3>Cómo aplicar a financiación</h3>
+  <p>Envía el informe oficial de Stripe:</p>
+  <ol class="steps-list">
+    <li>Ve al Panel de control de Stripe</li>
+    <li>Haz clic en "Saldo" (esquina superior izquierda)</li>
+    <li>Haz clic en "Resumen de saldo" (a la derecha)</li>
+    <li>Elige el período: desde hace 3 meses hasta ahora</li>
+    <li>Haz clic en "Imprimir" → "Guardar como PDF"</li>
+  </ol>
+  <div class="callout callout-warn">
+    <strong>Importante</strong>
+    Las hojas de cálculo NO son el informe oficial de Stripe.
+  </div>
+
+  <h3>Métodos de financiamiento disponibles</h3>
+  <table>
+    <tr><th>Método</th><th>Países</th><th>Monto máx.</th><th>Plazo máx.</th><th>Score crediticio</th></tr>
+    <tr><td>Zip Pay</td><td>USA</td><td>$1.5k</td><td>4 meses</td><td>~460</td></tr>
+    <tr><td>AfterPay / ClearPay</td><td>USA, UK</td><td>$4k</td><td>12 meses</td><td>~600</td></tr>
+    <tr><td>Klarna</td><td>USA, EU, Canadá, Australia</td><td>$10k</td><td>24 meses</td><td>~600</td></tr>
+    <tr><td>Sezzle</td><td>USA, Canadá</td><td>$2.5k</td><td>24 meses</td><td>~550</td></tr>
+    <tr><td>Splitit</td><td>USA, Internacional</td><td>$20k</td><td>6 meses</td><td>No requiere</td></tr>
+    <tr><td>Scalapay</td><td>Italia, Francia, España, Portugal</td><td>€3k</td><td>4 meses</td><td>No requiere</td></tr>
+    <tr><td>ClarityPay</td><td>USA</td><td>$30k</td><td>12 meses</td><td>~600</td></tr>
+    <tr><td>Climb</td><td>USA</td><td>$42.75k</td><td>5 años</td><td>~500, flexible</td></tr>
+    <tr><td>Tamara</td><td>EAU, Arabia Saudita</td><td>SAR 15k</td><td>4 meses</td><td>No requiere</td></tr>
+    <tr><td>SeQura</td><td>España</td><td>€5k</td><td>12 meses</td><td>No requiere</td></tr>
+  </table>
+</section>
+
+<section class="step" id="checkout">
+  <div class="step-header">
+    <div class="step-badge">3</div>
+    <div>
+      <div class="eyebrow">SITUACIÓN 3</div>
+      <h2>Vengo de un checkout externo</h2>
+    </div>
+  </div>
+  <p>Si ya tenías un checkout en otra plataforma (ClickFunnels, un cart propio, Stripe Checkout directo), puedes reconstruirlo dentro de Whop o integrarlo en tu web actual.</p>
+
+  <div class="option-grid">
+    <div class="option-card">
+      <span class="option-label">OPCIÓN A · VISUAL</span>
+      Checkout Builder de Whop.<br>
+      <a href="https://screen.studio/share/dCPNWZdO" target="_blank">Video tutorial</a> ·
+      <a href="https://design.whoponboarding.com/" target="_blank">Abrir Checkout Builder</a>
+    </div>
+    <div class="option-card">
+      <span class="option-label">OPCIÓN B · EMBED</span>
+      Checkout "integrado" dentro de tu propia web.<br>
+      <a href="https://docs.whop.com/payments/checkout-embed" target="_blank">Ver documentación</a>
+    </div>
+  </div>
+
+  <h3>Ejemplos reales de checkout integrado</h3>
+  <ul class="link-list">
+    <li><span class="li-icon">↗</span><a href="https://learn.herclosingacademy.com/lt" target="_blank">learn.herclosingacademy.com/lt</a> (Click access now)</li>
+    <li><span class="li-icon">↗</span><a href="https://go.expertscale.com/wma-xmas-cart/" target="_blank">go.expertscale.com/wma-xmas-cart</a></li>
+    <li><span class="li-icon">↗</span><a href="https://start.dowjanes.com/checkout-505509" target="_blank">start.dowjanes.com/checkout-505509</a></li>
+    <li><span class="li-icon">↗</span><a href="https://www.jvzoo.com/b/112923/414815/99" target="_blank">jvzoo.com/b/112923/414815/99</a></li>
+  </ul>
+
+  <h3>Tutoriales relacionados</h3>
+  <ul class="link-list">
+    <li><span class="li-icon">🎬</span><span><strong>#3 Ventas, Retiros y Tarjetas</strong> — <a href="https://www.loom.com/share/de365185c5204d428d7f0095c4fa53f3" target="_blank">ver video</a></span></li>
+    <li><span class="li-icon">🎬</span><span><strong>#4 Creación de Productos</strong> — <a href="https://www.loom.com/share/a8417f32f1f54674a58f98fb9d011235" target="_blank">ver video</a></span></li>
+    <li><span class="li-icon">🎬</span><span><strong>#5 Creación de Ofertas</strong> — <a href="https://www.loom.com/share/7eb279ede4f443cca23cb8e780ca04cd" target="_blank">ver video</a></span></li>
+    <li><span class="li-icon">🎬</span><span><strong>#6 Facturas</strong> — <a href="https://www.loom.com/share/a257199f79f242bdb9faa0590dc789b1" target="_blank">ver video</a></span></li>
+  </ul>
+</section>
+
+<section class="step" id="upsell">
+  <div class="step-header">
+    <div class="step-badge">4</div>
+    <div>
+      <div class="eyebrow">SITUACIÓN 4</div>
+      <h2>Quiero upsells de un clic</h2>
+    </div>
+  </div>
+  <p>Cobra automáticamente la tarjeta guardada de un cliente al llegar a tu página de upsell — sin que vuelva a escribir sus datos.</p>
+  <ul class="link-list">
+    <li><span class="li-icon">🎬</span><span><strong>Video tutorial (GoHighLevel)</strong> — <a href="https://screen.studio/share/KjITvPdW" target="_blank">ver video</a></span></li>
+    <li><span class="li-icon">📄</span><span><strong>Tutorial general</strong> — <a href="https://whoponboarding.com/one-click-upsell" target="_blank">whoponboarding.com/one-click-upsell</a></span></li>
+  </ul>
+  <div class="callout callout-info">
+    <strong>Implementación avanzada</strong>
+    Si necesitas cobrar el upsell en cualquier sitio web (no solo GHL) usando Cloudflare Workers, revisa la guía técnica <a href="upsell.html">"Upsell de un clic para cualquier sitio web"</a> en el centro de guías.
+  </div>
+</section>
+
+<section class="step" id="ghl">
+  <div class="step-header">
+    <div class="step-badge">5</div>
+    <div>
+      <div class="eyebrow">SITUACIÓN 5</div>
+      <h2>Vengo de GoHighLevel</h2>
+    </div>
+  </div>
+  <p>Conecta tu cuenta de GoHighLevel con Whop para sincronizar pagos y checkout.</p>
+  <ul class="link-list">
+    <li><span class="li-icon">🔗</span><span><strong>Onboarding Link</strong> — <a href="https://connectv2.whopintegration.com/" target="_blank">connectv2.whopintegration.com</a></span></li>
+    <li><span class="li-icon">📄</span><span><strong>SOP Document</strong> — <a href="https://docs.google.com/document/d/1CrHqxMfYOKZP3ymIWMQu2X80B0W1Nd5z0qIZrUlkL0/edit?usp=sharing" target="_blank">ver documento</a></span></li>
+  </ul>
+  <div class="callout callout-success">
+    <strong>Guía completa</strong>
+    Para el detalle de configuración del conector, cuenta conectada y reconexión, revisa <a href="sop-whop-ghl.html">"Integración WHOP × GHL"</a> en el centro de guías.
+  </div>
+</section>
+
+<section class="step" id="miembros">
+  <div class="step-header">
+    <div class="step-badge">6</div>
+    <div>
+      <div class="eyebrow">SITUACIÓN 6</div>
+      <h2>Voy a migrar mi curso o comunidad</h2>
+    </div>
+  </div>
+  <p>Si tu contenido vivía en otra plataforma (Kajabi, Teachable, Skool, etc.), Whop tiene su propia área de miembros para hospedar cursos, con módulos y lecciones organizadas.</p>
+  <div class="callout callout-info">
+    <strong>Ejemplo real</strong>
+    Iman Gadzhi tiene su curso migrado y organizado en el área de miembros de Whop — útil como referencia de estructura de módulos.
+  </div>
+  <h3>Tutoriales para esta etapa</h3>
+  <ul class="link-list">
+    <li><span class="li-icon">🎬</span><span><strong>#9 Hosting del Curso</strong> — <a href="https://www.loom.com/share/3cc6e10acce046afb36786456eb54555" target="_blank">ver video</a></span></li>
+    <li><span class="li-icon">🎬</span><span><strong>#7 Afiliados y Coproducción</strong> — <a href="https://www.loom.com/share/2c2392ca5f434524b23c998616f9637d" target="_blank">ver video</a></span></li>
+    <li><span class="li-icon">🎬</span><span><strong>#8 Roles del Equipo</strong> — <a href="https://www.loom.com/share/068b9aedfc8642ad81613111937d2c6d" target="_blank">ver video</a></span></li>
+  </ul>
+</section>
+
+<section class="step" id="api">
+  <div class="step-header">
+    <div class="step-badge">7</div>
+    <div>
+      <div class="eyebrow">SITUACIÓN 7</div>
+      <h2>Soy developer / necesito la API</h2>
+    </div>
+  </div>
+  <p>Para integraciones personalizadas, pagos vía API o webhooks.</p>
+  <ol class="steps-list">
+    <li>Ve al panel de control → <strong>Desarrollador</strong> → <strong>Crear clave API de empresa</strong> → <strong>Otorgar permisos de propietario</strong></li>
+    <li>Prueba una llamada básica, como <a href="https://docs.whop.com/api-reference/companies/retrieve-company" target="_blank">retrieve-company</a>, para confirmar que todo funciona</li>
+    <li>Sigue la guía de <a href="https://docs.whop.com/developer/guides/sandbox" target="_blank">entorno de pruebas (sandbox)</a> para sacarle el máximo partido</li>
+  </ol>
+  <div class="callout callout-info">
+    <strong>API y Webhooks</strong>
+    Guía general para aceptar pagos vía API: <a href="https://docs.whop.com/developer/guides/accept-payments" target="_blank">docs.whop.com/developer/guides/accept-payments</a>
+  </div>
+</section>
+
+<section class="checklist-section" id="referencia">
+  <div class="eyebrow">REFERENCIA RÁPIDA</div>
+  <h2>Otros ajustes y solución de problemas</h2>
+
+  <h3>Ajustes fiscales</h3>
+  <p>Desactivar IVA → <a href="https://whoponboarding.com/vat" target="_blank">whoponboarding.com/vat</a></p>
+
+  <h3>Estados de pago</h3>
+  <p>El status <strong>"Incomplete"</strong> en un pago significa que el cliente inició el checkout pero no lo completó: abandonó antes de finalizar, se requirió autenticación adicional (3D Secure / verificación bancaria) que no completó, o el proceso se interrumpió antes de finalizar la transacción.</p>
+  <table>
+    <tr><th>Status</th><th>Significado</th></tr>
+    <tr><td>Incomplete</td><td>El cliente no terminó el proceso de pago</td></tr>
+    <tr><td>Pending</td><td>El pago está siendo procesado por el procesador</td></tr>
+    <tr><td>Failed</td><td>El cobro se intentó pero fue rechazado</td></tr>
+    <tr><td>Past Due</td><td>Un cobro recurrente falló y está en periodo de reintentos</td></tr>
+  </table>
+
+  <h3>Todos los tutoriales Loom</h3>
+  <ul class="link-list">
+    <li><span class="li-icon">🎬</span><span>#1 Configuraciones Básicas — <a href="https://www.loom.com/share/80efe494df404727a6bd395543b42cbc" target="_blank">ver</a></span></li>
+    <li><span class="li-icon">🎬</span><span>#2 Menú Principal — <a href="https://www.loom.com/share/7c78e9f0ea3849ca994f97fb7725236d" target="_blank">ver</a></span></li>
+    <li><span class="li-icon">🎬</span><span>#3 Ventas, Retiros y Tarjetas — <a href="https://www.loom.com/share/de365185c5204d428d7f0095c4fa53f3" target="_blank">ver</a></span></li>
+    <li><span class="li-icon">🎬</span><span>#4 Creación de Productos — <a href="https://www.loom.com/share/a8417f32f1f54674a58f98fb9d011235" target="_blank">ver</a></span></li>
+    <li><span class="li-icon">🎬</span><span>#5 Creación de Ofertas — <a href="https://www.loom.com/share/7eb279ede4f443cca23cb8e780ca04cd" target="_blank">ver</a></span></li>
+    <li><span class="li-icon">🎬</span><span>#6 Facturas — <a href="https://www.loom.com/share/a257199f79f242bdb9faa0590dc789b1" target="_blank">ver</a></span></li>
+    <li><span class="li-icon">🎬</span><span>#7 Afiliados y Coproducción — <a href="https://www.loom.com/share/2c2392ca5f434524b23c998616f9637d" target="_blank">ver</a></span></li>
+    <li><span class="li-icon">🎬</span><span>#8 Roles del Equipo — <a href="https://www.loom.com/share/068b9aedfc8642ad81613111937d2c6d" target="_blank">ver</a></span></li>
+    <li><span class="li-icon">🎬</span><span>#9 Hosting del Curso — <a href="https://www.loom.com/share/3cc6e10acce046afb36786456eb54555" target="_blank">ver</a></span></li>
+    <li><span class="li-icon">🎬</span><span>Demo de 5 minutos — <a href="https://www.loom.com/share/167b6573b56c4908b65963e70658a976" target="_blank">ver</a></span></li>
+  </ul>
+</section>
+
+<section class="checklist-section">
+  <div class="eyebrow">TU PROGRESO</div>
+  <h2>Checklist de migración</h2>
+  <div class="checklist-grid">
+    <div class="checklist-group">
+      <h4>Cuenta y pagos</h4>
+      <label><input type="checkbox"> Crear cuenta en Whop</label>
+      <label><input type="checkbox"> Verificar identidad</label>
+      <label><input type="checkbox"> Activar pagos con financiación</label>
+      <label><input type="checkbox"> Aumentar límite a +$2,500 USD</label>
+      <label><input type="checkbox"> Aplicar a financiación (BNPL) con informe de Stripe</label>
+    </div>
+    <div class="checklist-group">
+      <h4>Migración de negocio</h4>
+      <label><input type="checkbox"> Configurar o migrar mi checkout</label>
+      <label><input type="checkbox"> Activar upsell de un clic</label>
+      <label><input type="checkbox"> Conectar GoHighLevel (si aplica)</label>
+      <label><input type="checkbox"> Migrar curso/comunidad al área de miembros</label>
+      <label><input type="checkbox"> Crear clave API y probar sandbox (si aplica)</label>
+      <label><input type="checkbox"> Desactivar IVA si corresponde</label>
+    </div>
+  </div>
+</section>
+
+</main>
+<a href="#top" class="back-to-top" id="backToTop" aria-label="Volver arriba">↑</a>
+<footer><div class="footer-inner">
+  <span>Whop Developer Guides</span>
+  <span><a href="index.html">← Centro de guías</a> · Docs · Referencia de API</span>
+</div></footer>
+<script>
+(function(){
+  var backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400){ backToTop.classList.add('show'); }
+    else{ backToTop.classList.remove('show'); }
+  });
+
+  var navLinks = document.querySelectorAll('.subnav a');
+  var byId = {};
+  navLinks.forEach(function(a){ byId[a.getAttribute('data-target')] = a; });
+
+  var sections = document.querySelectorAll('section[id]');
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      var link = byId[entry.target.getAttribute('id')];
+      if(!link) return;
+      if(entry.isIntersecting){
+        navLinks.forEach(function(a){ a.classList.remove('active'); });
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+  sections.forEach(function(sec){ observer.observe(sec); });
+})();
+</script>
+<script>
+(function(){
+  var INDEX = [
+    {title:"Soy nuevo en Whop", sub:"Crear cuenta, verificar identidad y activar pagos", tag:"Sección",
+      href:"#primeros-pasos", keywords:"crear cuenta registrarme empezar nuevo primeros pasos verificar identidad id de cuenta biz whop network activar pagos"},
+    {title:"Pagos a plazos (BNPL)", sub:"Aplicar a financiación y comparar proveedores", tag:"Sección",
+      href:"#financiamiento", keywords:"financiacion financiamiento bnpl buy now pay later pagos a plazos klarna afterpay clearpay sezzle splitit scalapay claritypay climb tamara sequra zip pay aplicar financiacion informe de stripe aumentar limite credito"},
+    {title:"Migrar mi checkout", sub:"Checkout builder o checkout integrado (embed)", tag:"Sección",
+      href:"#checkout", keywords:"checkout clickfunnels cart carrito pagina de pago migrar checkout checkout integrado embed stripe checkout jvzoo vengo de otra plataforma cambiar de plataforma"},
+    {title:"Upsell de un clic", sub:"Cobrar la tarjeta guardada en un paso extra", tag:"Sección",
+      href:"#upsell", keywords:"upsell un clic one click tarjeta guardada order bump subir el ticket cloudflare workers"},
+    {title:"Integración con GoHighLevel", sub:"Conectar tu cuenta de GHL con Whop", tag:"Sección",
+      href:"#ghl", keywords:"gohighlevel ghl go high level integracion conectar cuenta vengo de ghl"},
+    {title:"Migrar mi curso o comunidad", sub:"Área de miembros, afiliados y roles del equipo", tag:"Sección",
+      href:"#miembros", keywords:"curso comunidad kajabi teachable skool area de miembros hosting del curso afiliados coproduccion roles del equipo migrar mi curso subir mi curso"},
+    {title:"Developer / API", sub:"Clave API, sandbox y webhooks", tag:"Sección",
+      href:"#api", keywords:"api webhook developer desarrollador clave api sandbox entorno de pruebas integracion personalizada"},
+    {title:"Estados de pago (Incomplete, Failed…)", sub:"Qué significa cada estado de un pago", tag:"Sección",
+      href:"#referencia", keywords:"estado de pago incomplete pending failed past due pago rechazado pago fallido no completo el pago mi pago no llega"},
+    {title:"Desactivar IVA", sub:"Ajuste fiscal para tu cuenta", tag:"Enlace",
+      href:"https://whoponboarding.com/vat", keywords:"iva impuestos tax vat desactivar iva impuesto"},
+    {title:"Video: Configuraciones Básicas", sub:"Tutorial #1", tag:"Video",
+      href:"https://www.loom.com/share/80efe494df404727a6bd395543b42cbc", keywords:"configuraciones basicas tutorial 1 primeros pasos video"},
+    {title:"Video: Menú Principal", sub:"Tutorial #2", tag:"Video",
+      href:"https://www.loom.com/share/7c78e9f0ea3849ca994f97fb7725236d", keywords:"menu principal tutorial 2 video navegacion"},
+    {title:"Video: Ventas, Retiros y Tarjetas", sub:"Tutorial #3", tag:"Video",
+      href:"https://www.loom.com/share/de365185c5204d428d7f0095c4fa53f3", keywords:"ventas retiros tarjetas tutorial 3 video retirar dinero"},
+    {title:"Video: Creación de Productos", sub:"Tutorial #4", tag:"Video",
+      href:"https://www.loom.com/share/a8417f32f1f54674a58f98fb9d011235", keywords:"creacion de productos crear producto tutorial 4 video"},
+    {title:"Video: Creación de Ofertas", sub:"Tutorial #5", tag:"Video",
+      href:"https://www.loom.com/share/7eb279ede4f443cca23cb8e780ca04cd", keywords:"creacion de ofertas crear oferta tutorial 5 video"},
+    {title:"Video: Facturas", sub:"Tutorial #6", tag:"Video",
+      href:"https://www.loom.com/share/a257199f79f242bdb9faa0590dc789b1", keywords:"facturas tutorial 6 video invoice"},
+    {title:"Video: Afiliados y Coproducción", sub:"Tutorial #7", tag:"Video",
+      href:"https://www.loom.com/share/2c2392ca5f434524b23c998616f9637d", keywords:"afiliados coproduccion tutorial 7 video partners"},
+    {title:"Video: Roles del Equipo", sub:"Tutorial #8", tag:"Video",
+      href:"https://www.loom.com/share/068b9aedfc8642ad81613111937d2c6d", keywords:"roles del equipo tutorial 8 video permisos equipo"},
+    {title:"Video: Hosting del Curso", sub:"Tutorial #9", tag:"Video",
+      href:"https://www.loom.com/share/3cc6e10acce046afb36786456eb54555", keywords:"hosting del curso tutorial 9 video subir curso alojar curso"},
+    {title:"Video: Demo de 5 minutos", sub:"Resumen general de la plataforma", tag:"Video",
+      href:"https://www.loom.com/share/167b6573b56c4908b65963e70658a976", keywords:"demo 5 minutos resumen general video introduccion"},
+    {title:"Checkout Builder", sub:"Herramienta visual para armar tu checkout", tag:"Enlace",
+      href:"https://design.whoponboarding.com/", keywords:"checkout builder armar checkout visual design whoponboarding"},
+    {title:"Checkout integrado (embed)", sub:"Documentación para integrar el checkout en tu web", tag:"Enlace",
+      href:"https://docs.whop.com/payments/checkout-embed", keywords:"checkout integrado embed documentacion docs"},
+    {title:"API y Webhooks", sub:"Guía para aceptar pagos vía API", tag:"Enlace",
+      href:"https://docs.whop.com/developer/guides/accept-payments", keywords:"api webhooks aceptar pagos documentacion developer"},
+    {title:"Sandbox / entorno de pruebas", sub:"Cómo probar tu integración", tag:"Enlace",
+      href:"https://docs.whop.com/developer/guides/sandbox", keywords:"sandbox entorno de pruebas testing probar api"},
+    {title:"Onboarding GoHighLevel", sub:"Link para conectar tu cuenta de GHL", tag:"Enlace",
+      href:"https://connectv2.whopintegration.com/", keywords:"onboarding ghl conectar cuenta gohighlevel link"}
+  ];
+
+  var STOPWORDS = ["de","la","el","los","las","un","una","unos","unas","mi","tu","su","sus",
+    "con","por","para","en","del","que","como","sin","es","son","esta","esta","lo","le","les",
+    "se","si","no","ya","muy","mas","pero","donde","cual","este","esa","ese","eso","estos","estas",
+    "quiero","necesito","tengo","puedo","hay","dice","dame"];
+
+  function normalize(s){
+    return (s || "").toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  }
+
+  function search(query){
+    var q = normalize(query);
+    if(!q) return [];
+    var tokens = q.split(/[^a-z0-9]+/).filter(function(t){
+      return t.length > 2 && STOPWORDS.indexOf(t) === -1;
+    });
+    if(tokens.length === 0) return [];
+    return INDEX.map(function(item){
+      var titleWords = normalize(item.title).split(/[^a-z0-9]+/).filter(Boolean);
+      var hayWords = normalize(item.title + ' ' + item.sub + ' ' + item.keywords).split(/[^a-z0-9]+/).filter(Boolean);
+      var score = 0;
+      tokens.forEach(function(tok){
+        var inTitle = titleWords.some(function(w){ return w.indexOf(tok) === 0; });
+        var inHay = hayWords.some(function(w){ return w.indexOf(tok) === 0; });
+        if(inTitle) score += 3;
+        else if(inHay) score += 1;
+      });
+      return {item:item, score:score};
+    }).filter(function(x){ return x.score > 0; })
+      .sort(function(a,b){ return b.score - a.score; })
+      .slice(0, 5)
+      .map(function(x){ return x.item; });
+  }
+
+  function escapeHtml(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function render(results, query){
+    var box = document.getElementById('aiSearchResults');
+    if(!query.trim()){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    if(results.length === 0){
+      box.innerHTML = '<div class="ai-empty">No encontramos algo exacto — probá con otras palabras o mirá las 7 situaciones abajo ↓</div>';
+      return;
+    }
+    box.innerHTML = results.map(function(r){
+      var external = r.href.indexOf('http') === 0;
+      return '<a class="ai-result" href="' + r.href + '"' + (external ? ' target="_blank" rel="noopener"' : '') + '>' +
+        '<div class="ai-result-main"><div class="ai-result-title">' + escapeHtml(r.title) + '</div>' +
+        '<div class="ai-result-sub">' + escapeHtml(r.sub) + '</div></div>' +
+        '<span class="ai-result-tag">' + escapeHtml(r.tag) + '</span></a>';
+    }).join('');
+  }
+
+  var input = document.getElementById('aiSearchInput');
+  input.addEventListener('input', function(e){
+    render(search(e.target.value), e.target.value);
+  });
+})();
+</script>
+</body>
+</html>
